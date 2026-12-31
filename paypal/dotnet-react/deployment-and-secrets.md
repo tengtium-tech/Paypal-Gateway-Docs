@@ -95,6 +95,32 @@ The files are in `deploy/cloudflare-railway`. They need Docker, Node.js and Powe
 - The website also asks the language model for [SC-028](../02-scenarios/sc-028-ai-agent.md), under `/model`. It answers only to the API, with the same key. Workers AI belongs to the same account, so it needs no key of its own.
 - To remove everything, delete the project at Railway and the Worker `payment-gateways-demo` at Cloudflare.
 
+## CI/CD with GitHub Actions
+
+**CI** (continuous integration) tests each change. **CD** (continuous deployment) puts a tested change online. GitHub does both, on a new machine for each run.
+
+| What happens | What GitHub does |
+| --- | --- |
+| A push to a branch | The workflow `CI` runs all tests of the backend and the frontend |
+| A push or merge to `main` | The workflow `Deploy` runs the same tests. When all pass, it deploys the backend to Railway and the frontend to Cloudflare, and asks the demo online for an answer |
+| A test fails | Nothing is deployed, and the old version stays online |
+
+- **One way to deploy:** the workflow runs the steps `Program` and `Website` of `deploy.ps1`, as a person does on their own computer.
+- **The tests need no keys.** PayPal, Clerk and Brevo are pretended, and the database and the message brokers start in Docker.
+- **One deployment at a time.** A second run waits for the first.
+- **How long it takes:** the first automatic run needed about 11 minutes, and 9 of them were the tests. Near the end, the demo can show an error for a moment, while the API restarts.
+
+GitHub needs four values. Secrets cannot be read again after saving, and GitHub hides them in its log.
+
+| Name | Kind | What it is |
+| --- | --- | --- |
+| `RAILWAY_TOKEN` | Secret | A project token of Railway, for this project only. Railway must verify the account first, and connecting GitHub is enough |
+| `CLOUDFLARE_API_TOKEN` | Secret | A token from the template "Edit Cloudflare Workers", for one account and with an end date |
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | The number of the account at Cloudflare |
+| `VITE_CLERK_PUBLISHABLE_KEY` | Variable | The public key of Clerk, which every browser gets |
+
+The keys of PayPal, Clerk and Brevo are not at GitHub. They stay in the variables of the service at Railway, and the step `Keys` is still done by hand.
+
 ## Azure, step by step
 
 The files are in `deploy/azure`. They need the Azure CLI, Docker and PowerShell 7. The account needs the role Owner, because the files also give rights.
