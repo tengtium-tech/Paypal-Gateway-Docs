@@ -1,4 +1,4 @@
-# PayPal features demo
+# PayPal Features Demo
 
 Version 1.0 | January 2027 | Status: first version.
 
