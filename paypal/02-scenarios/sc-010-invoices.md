@@ -78,7 +78,7 @@ For an order, the same `PayPal-Request-Id` gives the same answer. For invoices, 
 
 - **Create.** The shop chooses the number of the invoice before it asks PayPal. PayPal refuses a number that it knows, with `DUPLICATE_INVOICE_NUMBER`. Then the shop searches for this number, and goes on with the invoice that it finds.
 - **Send and cancel.** The shop reads the invoice first. PayPal also refuses to do it twice.
-- **Cash.** Nothing at PayPal stops a second record. So the page sends the open amount that it showed. When the amount at PayPal is another one, the shop records nothing.
+- **Cash.** PayPal refuses more than the open amount. We did not test if it stops a second, equal record, so the shop checks this itself. The page sends the open amount that it showed. When the amount at PayPal is another one, the shop records nothing.
 
 ## 5. What PayPal does not allow
 
