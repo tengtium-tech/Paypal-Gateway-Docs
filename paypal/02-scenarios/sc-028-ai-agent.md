@@ -85,7 +85,7 @@ A language model can be wrong, and a clever text can trick it. So the scenario a
 
 ## 5. In the sandbox
 
-- Ten different texts were sent three times each. The first instructions were not good enough: the model often asked about paying in parts, and once it wrote 0 hours. After a change, all 30 answers were as expected, also for a text in Filipino. This is a small test, and a model can answer differently next time.
+- Ten different texts were sent three times each. With the first instructions, 28 of 30 answers were as expected: once the model asked about paying in parts, and once it wrote 0 hours. After a change, all 30 answers were as expected, also for a text in Filipino. This is a small test, and a model can answer differently next time.
 - PayPal's agent server takes the normal access token of the shop. Each call stands alone, without a session.
 - **An error has the HTTP status 200.** The real status is inside of the answer, in `ok` and `status`. The shop must look there.
 - The tool refuses a number that exists already, as the normal call does. The error has only a text, without a code for this.
