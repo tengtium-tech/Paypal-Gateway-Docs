@@ -88,6 +88,7 @@ The files are in `deploy/cloudflare-railway`. They need Docker, Node.js and Powe
 - Cloudflare serves the website, and sends `/api` to Railway. The browser sees one address.
 - The demo online has its own RabbitMQ. With a shared one, the worker on a developer computer would take its messages.
 - [The free plan of Railway](https://docs.railway.com/reference/pricing/plans) gives 5 dollars of use in a month. At rest, the demo needs about 3. When the money is used, the shop stops until the next month.
+- A new account at Railway starts with [a trial](https://docs.railway.com/reference/pricing/free-trial) of 5 dollars for 30 days. When it ends, the shop stops. Then choose the free plan, and deploy again. On the free plan, a program can sleep after 5 to 10 minutes without outgoing traffic. I have not tried yet what this means for the worker.
 - Only the source folders are uploaded, without the settings for development.
 - When the API or the worker stops, the container stops too, and Railway starts both again.
 - In one container, both programs can see all keys. A real shop uses the two separate images, so each program gets only its own keys.

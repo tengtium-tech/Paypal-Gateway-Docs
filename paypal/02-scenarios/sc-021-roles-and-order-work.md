@@ -31,7 +31,7 @@ The sections below have every step, every call to PayPal, and the test cases.
 ## 1. Purpose
 
 - **Clear work:** each step after the payment belongs to one role.
-- **Safe money:** nobody can send money back alone.
+- **Safe money:** no staff member can send money back alone.
 - **A real picture:** the same order is seen from five sides.
 
 ## 2. The five roles

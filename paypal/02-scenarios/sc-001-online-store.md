@@ -16,7 +16,7 @@ This page shows the PayPal feature for it, why I designed it this way, and how I
 | --- | --- | --- |
 | The API sets the price | taking it from the page | Anybody can change what a browser sends |
 | Create the order first, and take the money in a second call | one step in the browser | The shop knows the order before money moves, so a lost answer can be checked |
-| Two people for a refund | one button | Nobody can send money out alone |
+| Two people for a refund | one button | No staff member can send money out alone |
 
 ## How I built it
 
